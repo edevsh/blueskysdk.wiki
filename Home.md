@@ -1,4 +1,4 @@
-### **Home: Welcome to BlueSky SDK Wiki**
+### **Welcome to BlueSky SDK Wiki**
 
 ---
 
