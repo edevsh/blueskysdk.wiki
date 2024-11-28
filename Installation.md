@@ -7,7 +7,7 @@ Manually add the BlueSky SDK dependency to your `composer.json` file:
 
 ```json
 "requires": {
-    "shahmal1yev/blueskysdk": "^1.0"
+    "shahmal1yev/blueskysdk": "^1.4.2-beta"
 }
 ```
 
