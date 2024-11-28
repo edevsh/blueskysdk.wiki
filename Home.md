@@ -26,7 +26,7 @@ To begin using BlueSky SDK:
 2. Set up your authentication credentials.
 3. Start making API calls to the Bluesky network.
 
-Check out the **[[Getting Started](https://chatgpt.com/c/6748e26e-7d9c-800e-82cc-ffef0c324fc0#)](#)** page for more details.
+Check out the **[Getting Started](#)** page for more details.
 
 ---
 
