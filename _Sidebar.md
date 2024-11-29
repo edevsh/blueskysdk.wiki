@@ -1,4 +1,4 @@
-- 🚀 **[Quick Start](https://github.com/shahmallyev/blueskysdk/wiki/Quick-Start)**
+- 🚀 **[Quick Start](https://github.com/shahmallyev/blueskysdk/wiki/Quick-Start)**  
   Get started quickly with the basics of using the Bluesky SDK.
 
 - ⚙️ **[Installation](https://github.com/shahmallyev/blueskysdk/wiki/Installation)**  
