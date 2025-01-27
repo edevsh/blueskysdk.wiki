@@ -1,55 +1,84 @@
+# Quick Start
+
 ## Installation
 
-Please follow these steps for installation:
+You can install the package with composer:
 
-1. Add `"shahmal1yev/blueskysdk": "^1.4.2-beta"` to "require" object in `composer.json`
-2. Run `composer install` or `composer update`
- 
-## Get Client
+```bash
+composer require shahmal1yev/blueskysdk:"^1@beta"
+```
 
-An instance of `Client` class will save you from various difficulties. ;)
+## Authentication
+
+Authenticate to BlueSky easily with your credentials.
 
 ```php
-<?php
-
-use Atproto/Client;
+use Atproto\Client;
 
 $client = new Client();
+$client->authenticate(getenv('BLUESKY_IDENTIFIER'), getenv('BLUESKY_PASSWORD'));
 ```
 
-## Authenticate
+### Save and Restore Sessions
 
-If you want call to endpoints that requires authentication then get a token for your account.
+Export the session for later use:
 
 ```php
-<?php
-
-$client->authenticate('handle', 'password');
+$saveToDatabase(json_encode($client->authenticated()));
 ```
 
-## Make API Calls
-
-You can get any lexicon instance using `Client`. Before calling to `forge` method, replace dot notation in the NSID of the lexicon with method chaining, then apply it to the `Client` instance.
-
-All parameters of lexicons are available on instantiated lexicons. You can manipulate them via using names which is defined on official documentation of BluSky.
-
-To call endpoints requiring authentication, obtain a token for your account:
+Restore it when needed:
 
 ```php
-<?php
+use Atproto\Responses\Com\Atproto\Server\CreateSessionResponse;
 
-$me = $client->app()->bsky()->actor()->getProfile()->forge()
-    ->actor($client->authenticated()->did())
+$savedSession = new CreateSessionResponse(json_decode($savedSessionJSON, true));
+
+$client = new Client();
+$client->authenticate(getenv('BLUESKY_IDENTIFIER'), getenv('BLUESKY_PASSWORD'), $savedSession);
+```
+
+> [!NOTE]
+> [More on Session Management](https://github.com/shahmal1yev/blueskysdk/wiki/Session-Management)
+
+## Making a Request
+
+Use the `BskyFacade` for clean and concise API requests:
+
+```php
+$profile = bskyFacade($client)->getProfile()
+    ->actor($client->authenticated()->handle())
     ->send();
 
-echo $me->followersCount();
+echo $profile->displayName(); // Type-safe response
 ```
 
-**Note:** Each response returns with an instantiated custom response object. This means each item on the response object may have objects that implement casting. For example, if response has a 'createdAt' item then it will must return as `Carbon` object when you call it:
+### Casting Example
+
+Access response data with type casting:
 
 ```php
-use Carbon\Carbon;
-
-/** @var Carbon $createdAt */
-$createdAt = $me->createdAt();
+/** @var \Carbon\Carbon $createdAt */
+$createdAt = $profile->createdAt();
 ```
+
+> [!NOTE]
+> [Learn more about Casting](https://github.com/shahmal1yev/blueskysdk/wiki/Casting)
+
+------
+
+### Full Example
+
+```php
+$session = new CreateSessionResponse(json_encode(/* session json */, true));
+$client = new Client('identifier', 'password', $session);
+
+$profile = bskyFacade($client)->getProfile()
+    ->actor($client->authenticated()->handle())
+    ->send();
+
+$createdAt = $profile->createdAt();
+```
+
+> [!NOTE]
+> [More Examples](https://github.com/shahmal1yev/blueskysdk/wiki/Examples)
