@@ -1,5 +1,3 @@
-# Quick Start
-
 ## Installation
 
 You can install the package with composer:
