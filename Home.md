@@ -1,22 +1,23 @@
-# Welcome to the BlueSky SDK Wiki
+# Overview
 
-## Introduction
-BlueSky SDK is a simple and lightweight PHP client designed to interact seamlessly with the BlueSky network. It offers developers an easy way to integrate decentralized social network functionalities into their applications while maintaining simplicity and efficiency.
+BlueSky SDK for PHP is a modern, intuitive SDK designed for seamless integration with the BlueSky social network. 
+This library simplifies API usage and enables developers to create, manage, and interact with BlueSky posts, 
+profiles, and more.
 
-## Key Features
+# BlueSky SDK for PHP
 
-- ✅ **Straightforward Setup**: Quickly get started with minimal configuration.
-- 🔗 **Core API Support**: Simplifies interaction with the BlueSky network's core functionalities.
-- 🪶 **Lightweight Design**: Provides exactly what you need without unnecessary overhead.
+A lightweight PHP library for interacting with the BlueSky social network. Quickly set up, create posts, manage profiles, and more with minimal effort.
 
-## Current Scope
+Here’s an updated version of the **Features** section:
 
-BlueSky SDK currently serves as a basic client for the BlueSky network, focusing on core API functionalities. However, it is under active development, with plans to expand and support all systems defined at the protocol level.
+## Features
 
-## Quick Start 🚀
-Get started quickly by visiting the **[Quick Start](https://github.com/shahmal1yev/blueskysdk/wiki/Quick-Start)** page.
+- **Simplified API Calls**: Intuitive and straightforward methods for interacting with the BlueSky API.
+- **Seamless Session Management**: Easily authenticate, export, and restore sessions.
+- **Type-Safe Casting**: Automatically handle responses with strongly-typed PHP objects for better reliability.
+- **Serialization and Deserialization**: Save and restore objects, including sessions and responses, effortlessly.
+- **Modern PHP Standards**: Built with contemporary practices like method chaining and singleton patterns.
 
-## Contribution 🤝
-
-BlueSky SDK is an open-source project, and **your contributions are welcome!** Whether it's submitting issues, proposing features, or improving the code, we’d love your help. Learn how to get involved by visiting the **[Contributing](https://github.com/shahmal1yev/blueskysdk/blob/main/CONTRIBUTING)** page.
-
+> [!TIP]
+> Check out the [Quick Start Guide](https://github.com/shahmal1yev/blueskysdk/wiki/Quick-Start) to get started.
+> 
