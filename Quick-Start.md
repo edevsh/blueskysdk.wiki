@@ -68,7 +68,7 @@ $createdAt = $profile->createdAt();
 ### Full Example
 
 ```php
-$session = new CreateSessionResponse(json_encode(/* session json */, true));
+$session = new CreateSessionResponse(json_decode(/* session json */, true));
 $client = new Client('identifier', 'password', $session);
 
 $profile = bskyFacade($client)->getProfile()
