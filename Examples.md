@@ -115,26 +115,31 @@ foreach($feed as $entry) {
 ```
 
 ### Video Upload
+​Upload a video file to Bluesky and create a post with the embedded video.
 
 ```php
-require_once("vendor/autoload.php");
-
 use Atproto\Client;
 use Atproto\DataModel\Blob\Blob;
 use Atproto\Lexicons\App\Bsky\Embed\Video;
 use Atproto\Responses\App\Bsky\Video\UploadVideoResponse;
 use Atproto\Support\FileSupport;
 
+// Authenticate the client with Bluesky credentials
+$client = new Client();
+$client->authenticate('your-handle.bsky.social', 'your-password');
+
+// Retrieve the PDS server endpoint from the authenticated session
 $pdsEndpoint = $client->authenticated()->didDoc()->service()
     ->firstWhere('id', '#atproto_pds')['serviceEndpoint'];
 
+// Extract the host part from the PDS endpoint
 $pdsHost = str_replace(
     ["https://", "http://"],
     "did:web:",
     $pdsEndpoint
 );
 
-// Generate a temporary token for uploading the video
+// Generate a temporary authentication token for uploading the video
 $token = bskyFacade($client)->getServiceAuth()
     ->aud($pdsHost)
     ->lxm(bskyFacade()->uploadBlob()->nsid())
@@ -142,44 +147,52 @@ $token = bskyFacade($client)->getServiceAuth()
     ->send()
     ->token();
 
-$filePath = '/home/shahmal1yev/Videos/Screencasts/shortvideo.mp4';
+// Define the video file path
+$filePath = '/path/to/your/video.mp4';
 $file = new FileSupport($filePath);
 
-// Upload video
+// Upload the video to Bluesky
 $uploadedVideo = bskyFacade()->uploadVideo(basename($filePath), $file, $token)->send();
 
-// Check if the video upload returned a blob
+// Check if the upload response includes a video blob reference
 if ($videoBlob = $uploadedVideo->has('blob')) {
     $videoBlob = Blob::viaArray($uploadedVideo->blob());
 }
 
-// Wait for the job to complete if the video blob is not immediately available
+// If the video blob is not immediately available, wait for job completion
 while (! $videoBlob) {
-    $jobStatusResponse = bskyFacade()->getJobStatus($uploadedVideo->jobId()) // Use the job ID from the upload response
-        ->send();
+    $jobStatusResponse = bskyFacade()->getJobStatus($uploadedVideo->jobId())->send();
 
-    // Check if the job has completed successfully
+    // If the upload job has completed, retrieve the video blob
     if ($jobStatusResponse->jobStatus()->state() === 'JOB_STATE_COMPLETED') {
-        // Convert the video blob to an object
         $videoBlob = Blob::viaArray($jobStatusResponse->jobStatus()->blob());
     }
 
-    // Wait for 0.5 seconds before checking again
+    // Wait briefly before checking again
     sleep(0.5);
 }
 
-// Create a post with the uploaded video embedded
+// Create a new post with the uploaded video
 $post = bskyFacade()->post()
     ->text("Hello, BlueSky! This is a video.")
     ->embed(new Video($videoBlob));
 
-// Send the post to the server and log the created record's URI
+// Publish the post and retrieve the created post's URI
 $createdRecordRes = bskyFacade()->createRecord()
     ->repo($client->authenticated()->handle())
     ->collection($post->nsid())
     ->record($post)
     ->send();
 
-// Output the URI of the created post
-echo $createdRecordRes->uri();
+// Construct the public URL of the posted video
+$username = $client->authenticated()->handle();
+$postNsid = $post->nsid();
+
+$segments = explode("/", $createdRecordRes->uri());
+$postId = end($segments);
+
+$uri = "https://bsky.app/profile/$username/post/$postId";
+
+// Output the post URL
+echo $uri . PHP_EOL;
 ```
