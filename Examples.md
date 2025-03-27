@@ -115,7 +115,8 @@ foreach($feed as $entry) {
 ```
 
 ### Video Upload
-​Upload a video file to Bluesky and create a post with the embedded video.
+
+Upload a video file to Bluesky and create a post with the embedded video.
 
 ```php
 use Atproto\Client;
@@ -128,15 +129,25 @@ use Atproto\Support\FileSupport;
 $client = new Client();
 $client->authenticate('your-handle.bsky.social', 'your-password');
 
-// Retrieve the PDS server endpoint from the authenticated session
-$pdsEndpoint = $client->authenticated()->didDoc()->service()
-    ->firstWhere('id', '#atproto_pds')['serviceEndpoint'];
+
+// Retrieve the PDS server url from the authenticated session
+$pdsUrl = null;
+foreach ($client->authenticated()->didDoc()['service'] ?? [] as $service) {
+    if (($service['id'] ?? null) === '#atproto_pds') {
+        $pdsUrl = $service['serviceEndpoint'] ?? null;
+        break;
+    }
+}
+
+if (! $pdsUrl) {
+    throw new LogicException("Could not resolve PDS endpoint from DID document."); // If this happens, please report it
+}
 
 // Extract the host part from the PDS endpoint
 $pdsHost = str_replace(
     ["https://", "http://"],
     "did:web:",
-    $pdsEndpoint
+    $pdsUrl
 );
 
 // Generate a temporary authentication token for uploading the video
@@ -155,7 +166,8 @@ $file = new FileSupport($filePath);
 $uploadedVideo = bskyFacade()->uploadVideo(basename($filePath), $file, $token)->send();
 
 // Check if the upload response includes a video blob reference
-if ($videoBlob = $uploadedVideo->has('blob')) {
+$videoBlob = null;
+if ($uploadedVideo->has('blob')) {
     $videoBlob = Blob::viaArray($uploadedVideo->blob());
 }
 
